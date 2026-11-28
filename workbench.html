@@ -1,0 +1,168 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>文档研读台</title>
+<style>
+:root{color-scheme:dark;--green:#a996ff;--ink:#f1f2ff;--muted:#a3a8c3;--line:#ffffff1b;--paper:#101425d9;--wash:#080a14;--mint:#7ce6e4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 78% 16%,#1d1d46 0,transparent 42%),linear-gradient(135deg,#080a14,#0c1020 58%,#090b18);color:var(--ink);font:14px/1.65 Inter,"Microsoft YaHei",sans-serif;min-height:100vh}
+#atmosphere{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.82}
+header{position:relative;z-index:1;height:72px;background:#090c18a8;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 30px;font-size:21px;font-weight:700;letter-spacing:.5px;backdrop-filter:blur(20px)}
+.brandmark{display:grid;place-items:center;background:linear-gradient(145deg,#806cff,#4c58b8);color:#fff;width:36px;height:36px;border-radius:11px;font-size:18px;box-shadow:0 0 28px #8170ff4a}
+.header-note{margin-left:auto;color:var(--muted);font-size:12px;font-weight:400;letter-spacing:0}
+main{position:relative;z-index:1;max-width:1920px;margin:0 auto;padding:24px;display:grid;grid-template-columns:240px minmax(340px,1.05fr) minmax(350px,1fr);gap:24px;align-items:start}
+main>div{min-width:0}
+section{background:linear-gradient(145deg,#171b31e8,#101425e8);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px;box-shadow:0 20px 65px #02040d55,inset 0 1px #ffffff08;backdrop-filter:blur(22px)}
+aside{padding:6px 4px;position:sticky;top:24px}
+h2{font-size:15px;letter-spacing:.2px;margin:0 0 16px;font-weight:650}
+aside h2{font-size:12px;color:var(--muted);margin:24px 0 12px}
+aside h2:first-child{margin-top:0}
+button{font:inherit;border:1px solid #b7a8ff38;background:linear-gradient(135deg,#7766e9,#5d62ca);color:#fff;border-radius:9px;padding:9px 15px;cursor:pointer;transition:filter .15s,box-shadow .15s}
+button:hover:enabled{filter:brightness(1.12);box-shadow:0 5px 22px #7268e633}
+button:disabled{opacity:.45;cursor:not-allowed}
+a{color:#c5baff;text-underline-offset:4px}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+textarea{width:100%;resize:vertical;min-height:116px;border:1px solid #ffffff24;background:#090d19b8;border-radius:11px;padding:15px;font:inherit;color:var(--ink);line-height:1.7;margin-bottom:14px}
+textarea:focus{border-color:#a99aff88;background:#0b1020}
+input[type=file]{max-width:100%;width:100%;font-size:12px;color:var(--muted);padding:14px 10px;background:#0a0e1bb8;border:1px dashed #9585e066;border-radius:10px;margin-bottom:12px}
+input::file-selector-button{border:0;background:#a99aff20;padding:7px;border-radius:5px;color:#d6ceff;margin-right:8px;cursor:pointer}
+input[type=checkbox]{accent-color:#9d8cff;width:16px;height:16px;margin:0 8px 0 0}
+label{display:flex;align-items:center;font-size:13px}
+small{display:block;font-size:11px;color:var(--muted);margin:7px 0 16px}
+#build{width:100%}#ask{display:block;margin-left:auto;min-width:112px}
+p,pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#status{font-size:12px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);line-height:1.8}
+#library:empty::after{content:"尚未导入文档";color:var(--muted);font-size:12px}
+#history:empty::after{content:"完成查询后显示在这里";color:var(--muted);font-size:12px}
+#library button,#history button{display:block;width:100%;text-align:left;margin:7px 0;background:#ffffff08;color:var(--ink);overflow-wrap:anywhere;font-size:12px;padding:10px;border:1px solid transparent}
+#library button:hover,#history button:hover{background:#ffffff12}
+#library button[aria-current=true]{background:#9786ff22;color:#e1dcff;border-color:#aa9aff55;font-weight:600}
+#history{max-height:280px;overflow:auto}
+#questionTitle{background:#ffffff09;border-left:3px solid #a99aff;padding:12px 14px;font-size:13px;margin:0 0 20px}
+#summary{font:inherit;line-height:1.95;margin:0 0 22px}
+ #summary strong{color:#d1c8ff}
+#summary a{background:#a99aff20;border-radius:4px;padding:1px 5px;font-size:12px}
+details{border-top:1px solid var(--line);padding:13px 0}
+summary{cursor:pointer;font-size:12px;font-weight:600}
+details p{background:#090d19;border-radius:7px;padding:14px;line-height:1.8;font-size:12px;color:#c0c4d8;max-height:260px;overflow:auto}
+details a{font-size:12px}
+#reader{position:sticky;top:24px;padding:18px;background:#101425df}
+#reader h2{margin-bottom:6px}
+#pageStatus{font-size:12px;color:var(--muted);margin:0 0 14px}
+iframe{display:block;width:100%;height:calc(100vh - 210px);min-height:400px;border:1px solid #ffffff24;border-radius:8px;background:#fff}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:14px}
+.toolbar button{background:#ffffff0a;border-color:#ffffff25;color:#ddd8ff;font-size:12px;padding:7px 11px}
+.toolbar button:hover:enabled{background:#ffffff16}
+.privacy-note{font-size:11px;color:var(--muted);line-height:1.7;margin:12px 0 0}
+@media(min-width:1500px){main{grid-template-columns:260px minmax(420px,1fr) minmax(480px,1.15fr)}}
+@media(max-width:1150px){main{grid-template-columns:210px minmax(0,1fr);gap:18px}#reader{grid-column:2;position:static}iframe{height:65vh}}
+@media(max-width:700px){header{padding:0 18px;height:60px;font-size:18px}.header-note{display:none}main{display:block;padding:16px}aside{position:static;margin-bottom:24px}section{padding:18px}#reader{position:static}iframe{min-height:300px;height:60vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><canvas id="atmosphere" aria-hidden="true"></canvas><header><span class="brandmark" aria-hidden="true">文</span>文档研读台<span class="header-note">年报检索与原文核对</span></header><main><aside><h2>导入 PDF</h2><input id="file" type="file" accept=".pdf,application/pdf" aria-label="选择 PDF"><button id="build" disabled>建立索引</button><p id="status" role="status">请选择文字型 PDF（最多 8 MB）。临时索引闲置约 1 小时后清除。</p><p class="privacy-note">PDF 和索引只在服务内存中临时处理；服务重启或休眠后需要重新上传。勾选模型回答后，问题与检索片段会发送给 DeepSeek。</p><h2>已导入文档</h2><div id='library'></div><h2>本次会话记录</h2><div id='history'></div></aside><div><section><h2>文档问答</h2><textarea id="question" rows="3" aria-label="问题" placeholder="输入要从这份文档核实的问题"></textarea><label><input id="generate" type="checkbox"> 使用 DeepSeek 生成回答</label><small>仅在云端配置模型密钥后可生成回答；检索证据可独立查看。</small><button id="ask" disabled>查询文档</button></section><section id="output" hidden><h2>查询结果</h2><p id='questionTitle'></p><pre id="summary"></pre><div id="sources"></div><div class='toolbar'><button id='copy'>复制回答</button><button id='markdown'>导出 Markdown</button><button id='save'>下载 JSON</button></div></section></div><section id='reader'><h2>原文核对</h2><p id='pageStatus'>导入文档后可在此阅读，点击来源定位页码。</p><iframe id='pdf' title='PDF 原文预览'></iframe></section></main>
+<script>
+const atmosphere=document.getElementById('atmosphere'),atmosphereCtx=atmosphere.getContext('2d');
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;let lastAtmosphereFrame=0,atmosphereFrameId=0;
+function paintAtmosphere(now=0){
+ const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,1.5);
+ if(atmosphere.width!==Math.round(w*dpr)||atmosphere.height!==Math.round(h*dpr)){atmosphere.width=Math.round(w*dpr);atmosphere.height=Math.round(h*dpr)}
+ atmosphereCtx.setTransform(dpr,0,0,dpr,0,0);atmosphereCtx.clearRect(0,0,w,h);atmosphereCtx.globalCompositeOperation='screen';
+ const colors=['#936bff','#4d75ff','#32bce0','#7b5bc9'],t=reduceMotion?0:now*.00012;
+ colors.forEach((color,i)=>{const x=w*(.24+i*.23)+Math.sin(t*(.8+i*.13)+i*1.8)*w*.075,band=w*.19;const rgb=color.match(/[\da-f]{2}/gi).map(v=>parseInt(v,16));const grad=atmosphereCtx.createLinearGradient(0,h*.08,0,h);grad.addColorStop(0,`rgba(${rgb},0)`);grad.addColorStop(.5,`rgba(${rgb},.025)`);grad.addColorStop(.82,`rgba(${rgb},.11)`);grad.addColorStop(1,`rgba(${rgb},.17)`);atmosphereCtx.fillStyle=grad;atmosphereCtx.beginPath();atmosphereCtx.moveTo(x-band*.5,0);for(let y=24;y<=h+24;y+=24){const sway=Math.sin(y*.002+t*2+i)*band*.25+Math.sin(y*.005-t+i*1.4)*band*.07;atmosphereCtx.lineTo(x-band*.5+sway,y)}for(let y=h+24;y>=0;y-=24){const sway=Math.sin(y*.002+t*2+i)*band*.25+Math.sin(y*.005-t+i*1.4)*band*.07;atmosphereCtx.lineTo(x+band*.5+sway,y)}atmosphereCtx.closePath();atmosphereCtx.fill()});
+ const glow=atmosphereCtx.createRadialGradient(w*.78,h*.92,0,w*.78,h*.92,Math.max(w,h)*.58);glow.addColorStop(0,'rgba(115,86,255,.16)');glow.addColorStop(1,'rgba(50,94,230,0)');atmosphereCtx.fillStyle=glow;atmosphereCtx.fillRect(0,0,w,h);atmosphereCtx.globalCompositeOperation='source-over';
+}
+function animateAtmosphere(now){if(now-lastAtmosphereFrame>=42){paintAtmosphere(now);lastAtmosphereFrame=now}atmosphereFrameId=requestAnimationFrame(animateAtmosphere)}
+addEventListener('resize',()=>paintAtmosphere(performance.now()),{passive:true});paintAtmosphere();if(!reduceMotion)atmosphereFrameId=requestAnimationFrame(animateAtmosphere);
+const el=id=>document.getElementById(id);
+let indexId, pdfUrl, result;
+const documents=[], history=[];
+function preview(page){if(pdfUrl){el('pdf').src=pdfUrl+'#page='+page;el('pageStatus').textContent='PDF 第 '+page+' 页'}}
+function showEvidence(data){
+ el('sources').replaceChildren();el('questionTitle').textContent=data.question;
+ const summary=el('summary'), cited=new Set();
+ summary.replaceChildren();
+ const body=data.answer||data.notice||'已返回以下检索证据。';
+ function addText(parent,text){
+   const refs=/(?:片段\s*(?:排名\s*)?第?\s*\d+(?:\s*[、，,]\s*\d+)*(?:\s*名)?|第\s*\d+(?:\s*[、，,]\s*\d+)*\s*名)/g;
+   let end=0;
+   for(const match of text.matchAll(refs)){
+    parent.append(text.slice(end,match.index));
+    for(const part of match[0].split(/(\d+)/)){
+     const rank=Number(part);
+     if(!/^\d+$/.test(part)||!data.hits[rank-1]){parent.append(part);continue}
+     cited.add(rank);
+     const link=document.createElement('a');
+     link.href='#hit-'+rank;link.textContent=part;
+     link.onclick=()=>{el('hit-'+rank).open=true;preview(data.hits[rank-1].page)};
+     parent.append(link)
+    }
+    end=match.index+match[0].length;
+   }
+   parent.append(text.slice(end));
+ }
+ for(const part of body.split(/(\*\*[^*]+\*\*)/g)){
+   if(part.startsWith('**')&&part.endsWith('**')){
+     const strong=document.createElement('strong');addText(strong,part.slice(2,-2));summary.append(strong)
+   }else addText(summary,part)
+ }
+ data.hits.forEach((hit,i)=>{
+   const rank=i+1,card=document.createElement('details'),title=document.createElement('summary');
+   card.id='hit-'+rank;card.open=cited.has(rank)||(!cited.size&&rank===1);
+   title.textContent=(cited.has(rank)?'回答引用':'检索结果')+' '+rank+' · PDF 第 '+hit.page+' 页';
+   const text=document.createElement('p'),source=document.createElement('a');
+   text.textContent=hit.text;source.href=pdfUrl+'#page='+hit.page;
+   source.onclick=event=>{event.preventDefault();preview(hit.page)};source.target='_blank';source.rel='noopener';source.textContent='查看原页 ↗ '+data.file;
+   card.append(title,text,source);el('sources').append(card)
+ })
+}
+function busy(value){el('file').disabled=value;el('build').disabled=value||!el('file').files.length;el('ask').disabled=value||!indexId;el('library').inert=value;el('history').inert=value}
+async function post(path,body,headers={}){
+ const r=await fetch(path,{method:'POST',headers:{'X-Workbench':'1',...headers},body});
+ const data=await r.json();if(!r.ok)throw Error(data.error||'请求失败');return data
+}
+el('file').onchange=()=>{result=null;indexId=null;el('output').hidden=true;pdfUrl=null;el('pdf').removeAttribute('src');el('status').textContent='请选择建立索引。';busy(false)};
+el('build').onclick=async()=>{
+ const f=el('file').files[0];busy(true);el('status').textContent='正在解析 PDF 并建立索引…';
+ try{const d=await post('/index',f,{'X-Name':encodeURIComponent(f.name)});indexId=d.id;pdfUrl=URL.createObjectURL(new Blob([f],{type:'application/pdf'}));el('status').textContent=f.name+'\n'+d.pages+' 页 · '+d.chunks+' 条可检索记录';documents.push({id:indexId,url:pdfUrl,name:f.name,status:el('status').textContent});renderLibrary();preview(1)}
+ catch(e){el('status').textContent=e.message}finally{busy(false)}
+};
+el('ask').onclick=async()=>{
+ const question=el('question').value.trim();if(!question){el('question').focus();return}
+ busy(true);el('output').hidden=false;el('sources').replaceChildren();el('save').disabled=true;el('summary').textContent='正在查询…';
+ try{result=await post('/ask',JSON.stringify({id:indexId,question,generate:el('generate').checked}));
+ showEvidence(result);history.unshift({data:result,id:indexId,url:pdfUrl});renderHistory();el('save').disabled=false
+ }catch(e){el('summary').textContent=e.message}finally{busy(false)}
+};
+el('save').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='文档问答结果.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+
+function activate(doc){
+ result=null;indexId=doc.id;pdfUrl=doc.url;el('status').textContent=doc.status;
+ el('output').hidden=true;renderLibrary();preview(1);busy(false)
+}
+function renderLibrary(){
+ el('library').replaceChildren();
+ documents.forEach(doc=>{
+  const button=document.createElement('button');button.textContent=doc.name;
+  button.setAttribute('aria-current',String(doc.id===indexId));button.onclick=()=>activate(doc);el('library').append(button)
+ })
+}
+function renderHistory(){
+ el('history').replaceChildren();
+ history.forEach(entry=>{
+  const button=document.createElement('button');button.textContent=entry.data.question;
+  button.onclick=()=>{
+   activate(documents.find(doc=>doc.id===entry.id));result=entry.data;
+   el('output').hidden=false;showEvidence(result);el('save').disabled=false
+  };el('history').append(button)
+ })
+}
+el('copy').onclick=async()=>{
+ if(!result)return;
+ try{await navigator.clipboard.writeText(result.answer||result.notice||'');el('pageStatus').textContent='已复制回答'}
+ catch{el('pageStatus').textContent='复制失败，请选择回答文字后复制。'}
+};
+el('markdown').onclick=()=>{
+ if(!result)return;
+ const body=['# '+result.question,'',result.answer||result.notice||'检索证据','',
+ ...result.hits.map((h,i)=>'## 来源 '+(i+1)+' · '+result.file+' 第 '+h.page+' 页\n\n'+h.text)].join('\n');
+ const url=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='文档问答.md';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+};
+</script></html>

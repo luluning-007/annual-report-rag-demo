@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: annual-report-rag-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python my_web.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DEEPSEEK_API_KEY
+        sync: false

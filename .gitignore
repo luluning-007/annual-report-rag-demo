@@ -1,5 +1,11 @@
 __pycache__/
 *.py[cod]
+.venv/
 .env
 .env.*
 !.env.example
+data/raw/
+data/processed/
+results/
+*.npy
+*.pt

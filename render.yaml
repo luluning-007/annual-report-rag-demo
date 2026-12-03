@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: python my_web.py
+    startCommand: python my_app.py
     healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
